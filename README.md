@@ -4,6 +4,12 @@ SummarizeX is a full-stack web application that allows users to upload **documen
 
 ---
 
+## 🔗 Live Demo
+
+🚀 [SummarizeX is live here](https://document-summary-assistant-dia1.onrender.com)
+
+---
+
 ## 🚀 Features
 
 - 📂 **Upload documents, PDFs, or images** for quick processing

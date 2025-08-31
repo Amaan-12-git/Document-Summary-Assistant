@@ -6,10 +6,13 @@ const Hero = () => {
   const [loggedIn, setLoggedIn] = React.useState(false);
 
   React.useEffect(() => {
-    fetch("http://localhost:3000/api/check-auth", {
-      method: "GET",
-      credentials: "include",
-    })
+    fetch(
+      "https://document-summary-assistant-dia1.onrender.com/api/check-auth",
+      {
+        method: "GET",
+        credentials: "include",
+      }
+    )
       .then((res) => res.json())
       .then((data) => {
         console.log("Auth check response:", data);

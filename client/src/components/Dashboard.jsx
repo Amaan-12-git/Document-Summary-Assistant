@@ -51,10 +51,13 @@ const Dashboard = () => {
   }, [filePreview]);
 
   useEffect(() => {
-    fetch("http://localhost:3000/api/check-auth", {
-      method: "GET",
-      credentials: "include",
-    })
+    fetch(
+      "https://document-summary-assistant-dia1.onrender.com/api/check-auth",
+      {
+        method: "GET",
+        credentials: "include",
+      }
+    )
       .then((res) => res.json())
       .then((data) => setLoggedIn(data.loggedIn))
       .catch((err) => console.error("Auth check failed:", err));
@@ -171,11 +174,14 @@ const Dashboard = () => {
     setSummarizing(true);
     setSummary("");
     try {
-      const res = await fetch("http://localhost:3000/api/dashboard/summarize", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: extractedText, length: summaryLength }),
-      });
+      const res = await fetch(
+        "https://document-summary-assistant-dia1.onrender.com/api/dashboard/summarize",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text: extractedText, length: summaryLength }),
+        }
+      );
       if (!res.ok) throw new Error("Summarization failed");
       const data = await res.json();
       setSummary(data.summary || JSON.stringify(data));

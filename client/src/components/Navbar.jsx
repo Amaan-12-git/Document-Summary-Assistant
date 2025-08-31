@@ -12,17 +12,20 @@ const Navbar = () => {
   const onChange = () => setNav(!nav);
 
   useEffect(() => {
-    fetch("http://localhost:3000/api/check-auth", {
-      method: "GET",
-      credentials: "include",
-    })
+    fetch(
+      "https://document-summary-assistant-dia1.onrender.com/api/check-auth",
+      {
+        method: "GET",
+        credentials: "include",
+      }
+    )
       .then((res) => res.json())
       .then((data) => setLoggedIn(data.loggedIn))
       .catch((err) => console.error("Auth check failed:", err));
   }, []);
 
   const handleLogout = () => {
-    fetch("http://localhost:3000/api/logout/", {
+    fetch("https://document-summary-assistant-dia1.onrender.com/api/logout/", {
       method: "POST",
       credentials: "include",
     }).then(() => {

@@ -19,12 +19,15 @@ const Signup = () => {
   const onSubmit = async (data) => {
     setLoading(true);
     try {
-      const res = await fetch("http://localhost:3000/api/signup/create", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-        credentials: "include",
-      });
+      const res = await fetch(
+        "https://document-summary-assistant-dia1.onrender.com/api/signup/create",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+          credentials: "include",
+        }
+      );
 
       if (!res.ok) throw new Error("Failed to signup");
       setErr(false);
@@ -47,7 +50,7 @@ const Signup = () => {
         const code = authResult.code;
 
         const res = await fetch(
-          `http://localhost:3000/api/auth/google?code=${code}`,
+          `https://document-summary-assistant-dia1.onrender.com/api/auth/google?code=${code}`,
           {
             method: "GET",
             headers: { "Content-Type": "application/json" },
